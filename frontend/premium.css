@@ -1,0 +1,224 @@
+/* ========== CUSTOM SCROLLBAR ========== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, rgba(250, 204, 21, 0.4), rgba(234, 179, 8, 0.6));
+    border-radius: 10px;
+    border: 2px solid rgba(0, 0, 0, 0.8);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, rgba(250, 204, 21, 0.6), rgba(234, 179, 8, 0.8));
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes typingDots {
+    0%, 60%, 100% {
+        opacity: 0.4;
+        transform: translateY(0);
+    }
+    30% {
+        opacity: 1;
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(250, 204, 21, 0.8);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* ========== MESSAGE STYLES ========== */
+.message {
+    animation: slideInUp 0.4s ease-out;
+}
+
+.user-message {
+    @apply flex justify-end mb-4;
+}
+
+.user-message .message-content {
+    @apply bg-gradient-to-r from-yellow-500 to-yellow-600 text-black rounded-2xl px-5 py-4 max-w-xs shadow-lg hover:shadow-yellow-500/40 transition-all duration-300 font-semibold;
+}
+
+.bot-message {
+    @apply flex justify-start mb-4;
+}
+
+.bot-message .message-content {
+    @apply bg-slate-900 text-white rounded-2xl px-5 py-4 max-w-2xl shadow-lg border border-yellow-500/20 hover:border-yellow-500/50 transition-all duration-300;
+}
+
+/* ========== TEXT FORMATTING ========== */
+.message-content strong {
+    @apply text-yellow-400 font-black;
+}
+
+.message-content a {
+    @apply text-yellow-300 hover:text-yellow-200 underline font-semibold;
+}
+
+.message-content code {
+    @apply bg-black px-2 py-1 rounded text-xs font-mono text-yellow-400 border border-yellow-500/30;
+}
+
+.message-content ul {
+    @apply list-disc list-inside mt-3 space-y-2 text-sm;
+}
+
+.message-content ul li {
+    @apply text-slate-200;
+}
+
+.message-content ul li strong {
+    @apply text-yellow-400;
+}
+
+.message-content ol {
+    @apply list-decimal list-inside mt-3 space-y-2 text-sm;
+}
+
+.message-content p {
+    @apply text-slate-200 leading-relaxed;
+}
+
+/* ========== TYPING INDICATOR ========== */
+.typing-indicator {
+    @apply flex gap-2 items-center h-8;
+}
+
+.typing-dot {
+    @apply w-3 h-3 bg-yellow-500 rounded-full;
+    animation: typingDots 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* ========== RESPONSE TIME ========== */
+.response-time {
+    @apply text-xs text-yellow-400/60 mt-2 font-mono flex items-center gap-1;
+}
+
+/* ========== LOADING STATE ========== */
+.loading {
+    @apply opacity-60 pointer-events-none;
+}
+
+.loader {
+    @apply w-6 h-6;
+    border: 2px solid rgba(250, 204, 21, 0.2);
+    border-top: 2px solid #facc15;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========== BUTTON STYLES ========== */
+button {
+    @apply transition-all duration-300;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ========== UTILITY CLASSES ========== */
+.glass {
+    background: rgba(17, 24, 39, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(250, 204, 21, 0.1);
+}
+
+.glow-text {
+    animation: glow 2s ease-in-out infinite;
+}
+
+.tech-badge {
+    @apply inline-block px-3 py-1 bg-yellow-500/10 border border-yellow-500/30 rounded-full text-xs font-bold text-yellow-400 uppercase tracking-wider;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .message-content {
+        @apply max-w-xs;
+    }
+    
+    #chat-messages {
+        height: 400px !important;
+    }
+}
+
+/* ========== GRADIENT TEXT ========== */
+.gradient-text {
+    background: linear-gradient(to right, #facc15, #eab308, #ca8a04);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ========== SMOOTH SHADOWS ========== */
+.shadow-glow {
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.15), 0 0 40px rgba(250, 204, 21, 0.1);
+}
+
+.shadow-glow-hover:hover {
+    box-shadow: 0 0 30px rgba(250, 204, 21, 0.25), 0 0 60px rgba(250, 204, 21, 0.15);
+}

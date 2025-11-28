@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivek's Portfolio Assistant - Premium AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="static/premium.css">
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+    
+    <!-- Animated Background -->
+    <div class="fixed inset-0 -z-10">
+        <div class="absolute inset-0 bg-gradient-to-br from-black via-slate-950 to-black"></div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-yellow-500/5 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-yellow-400/5 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-black/30 border-b border-yellow-500/20">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center group-hover:shadow-lg group-hover:shadow-yellow-500/50 transition-all duration-300">
+                    <i class="fas fa-brain text-black font-bold"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black text-white">VIVEK</h1>
+                    <p class="text-xs text-yellow-400">AI Portfolio</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div id="status-dot" class="flex items-center gap-2">
+                    <div class="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse shadow-lg shadow-green-400/50"></div>
+                    <span class="text-sm text-green-400 font-semibold">LIVE</span>
+                </div>
+                <a href="https://github.com/vivekpatil220" target="_blank" class="text-yellow-400 hover:text-yellow-300 transition">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+                <a href="https://linkedin.com/in/vivek-n-patil-153093304" target="_blank" class="text-yellow-400 hover:text-yellow-300 transition">
+                    <i class="fab fa-linkedin text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="min-h-screen pt-24 pb-12 px-4">
+        <div class="max-w-5xl mx-auto">
+            
+            <!-- Premium Header Section -->
+            <div class="mb-12 text-center animate-fade-in">
+                <div class="inline-block mb-6">
+                    <div class="px-4 py-2 bg-gradient-to-r from-yellow-500/10 to-yellow-600/10 border border-yellow-500/30 rounded-full backdrop-blur">
+                        <span class="text-yellow-400 font-bold text-sm tracking-widest">⚡ AI-POWERED</span>
+                    </div>
+                </div>
+                <h2 class="text-5xl md:text-6xl font-black mb-4 bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 bg-clip-text text-transparent">
+                    PORTFOLIO ASSISTANT
+                </h2>
+                <p class="text-slate-300 text-lg max-w-2xl mx-auto leading-relaxed">
+                    Meet Vivek's intelligent AI companion. Ask anything about projects, skills, experience, and more.
+                </p>
+            </div>
+
+            <!-- Chat Container - Premium Design -->
+            <div class="relative">
+                <!-- Glow Effect -->
+                <div class="absolute -inset-0.5 bg-gradient-to-r from-yellow-600/20 to-yellow-400/20 rounded-3xl blur-2xl opacity-60"></div>
+                
+                <!-- Main Chat Box -->
+                <div class="relative bg-black border-2 border-yellow-500/30 rounded-3xl overflow-hidden shadow-2xl shadow-yellow-500/10">
+                    
+                    <!-- Top Bar with Gradient -->
+                    <div class="bg-gradient-to-r from-yellow-600/10 to-yellow-500/10 border-b border-yellow-500/30 px-8 py-6 flex justify-between items-center backdrop-blur">
+                        <div>
+                            <h3 class="text-2xl font-black text-white mb-1">VIVEK'S AI</h3>
+                            <p class="text-sm text-yellow-400">Hybrid RAG System • Real-time Response</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs text-slate-400 mb-2">Response Quality</div>
+                            <div class="flex gap-1">
+                                <div class="w-2 h-2 bg-green-400 rounded-full shadow-md shadow-green-400/50"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full shadow-md shadow-green-400/50"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full shadow-md shadow-green-400/50"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div id="chat-messages" class="h-96 overflow-y-auto px-8 py-6 space-y-6 scrollbar-thin scrollbar-thumb-yellow-500/30 scrollbar-track-black">
+                        
+                        <!-- Welcome Card -->
+                        <div class="flex justify-center mb-8">
+                            <div class="max-w-md">
+                                <div class="bg-gradient-to-br from-yellow-500/5 to-yellow-600/5 border border-yellow-500/20 rounded-2xl p-6 backdrop-blur">
+                                    <div class="flex items-center gap-3 mb-4">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-xl flex items-center justify-center">
+                                            <i class="fas fa-sparkles text-black text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-black text-white">Hey there! 👋</h4>
+                                            <p class="text-xs text-yellow-400">Let's explore Vivek's portfolio</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                                        I'm Vivek's AI assistant powered by cutting-edge RAG technology. Ask me about his innovative projects, technical expertise, and career journey!
+                                    </p>
+                                    
+                                    <!-- Quick Action Buttons -->
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <button class="quick-prompt group px-4 py-3 bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-black font-bold text-sm rounded-lg transition-all transform hover:scale-105 hover:shadow-lg hover:shadow-yellow-500/50" data-prompt="Tell me about Vivek's major projects">
+                                            <i class="fas fa-rocket mr-2"></i>Projects
+                                        </button>
+                                        <button class="quick-prompt group px-4 py-3 bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-black font-bold text-sm rounded-lg transition-all transform hover:scale-105 hover:shadow-lg hover:shadow-yellow-500/50" data-prompt="What are Vivek's technical skills?">
+                                            <i class="fas fa-code mr-2"></i>Skills
+                                        </button>
+                                        <button class="quick-prompt group px-4 py-3 bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-black font-bold text-sm rounded-lg transition-all transform hover:scale-105 hover:shadow-lg hover:shadow-yellow-500/50" data-prompt="Tell me about Vivek's professional experience">
+                                            <i class="fas fa-briefcase mr-2"></i>Experience
+                                        </button>
+                                        <button class="quick-prompt group px-4 py-3 bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-black font-bold text-sm rounded-lg transition-all transform hover:scale-105 hover:shadow-lg hover:shadow-yellow-500/50" data-prompt="How can I contact or connect with Vivek?">
+                                            <i class="fas fa-envelope mr-2"></i>Contact
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Section -->
+                    <div class="bg-gradient-to-t from-black via-black/95 to-black/50 border-t border-yellow-500/20 px-8 py-6 backdrop-blur">
+                        <form id="chat-form" class="space-y-4">
+                            <!-- Input Field with Icon -->
+                            <div class="relative group">
+                                <div class="absolute inset-0 bg-gradient-to-r from-yellow-600/20 to-yellow-500/20 rounded-xl blur opacity-0 group-focus-within:opacity-100 transition duration-300"></div>
+                                <div class="relative flex items-center gap-3 bg-slate-900/50 border border-yellow-500/30 group-focus-within:border-yellow-400 rounded-xl px-4 py-3 transition-all duration-300">
+                                    <i class="fas fa-message text-yellow-400 opacity-60"></i>
+                                    <input 
+                                        id="user-input" 
+                                        type="text" 
+                                        placeholder="Ask me anything about Vivek..." 
+                                        class="flex-1 bg-transparent text-white placeholder-slate-500 focus:outline-none text-lg"
+                                        autocomplete="off"
+                                    >
+                                    <button 
+                                        id="send-btn" 
+                                        type="submit" 
+                                        class="group/btn relative px-6 py-2 bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-black font-bold rounded-lg transition-all transform hover:scale-110 active:scale-95 shadow-lg hover:shadow-xl hover:shadow-yellow-500/50"
+                                    >
+                                        <div class="flex items-center gap-2">
+                                            <span id="send-text">SEND</span>
+                                            <i class="fas fa-arrow-up text-sm group-hover/btn:translate-y-[-3px] transition"></i>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Action Bar -->
+                            <div class="flex justify-between items-center pt-2">
+                                <div class="flex gap-2">
+                                    <button type="button" id="reset-btn" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-yellow-500/50 text-white text-sm font-semibold rounded-lg transition-all flex items-center gap-2">
+                                        <i class="fas fa-rotate-left"></i>Clear
+                                    </button>
+                                    <button type="button" id="info-btn" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-yellow-500/50 text-white text-sm font-semibold rounded-lg transition-all flex items-center gap-2">
+                                        <i class="fas fa-circle-info"></i>Info
+                                    </button>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-slate-500">Session ID</p>
+                                    <code id="session-code" class="text-xs bg-slate-900 px-3 py-1 rounded text-yellow-400 font-mono">loading...</code>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Stats -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-yellow-500/5 to-yellow-600/5 border border-yellow-500/20 rounded-xl p-6 backdrop-blur text-center hover:border-yellow-400/50 transition">
+                    <div class="text-3xl mb-2">⚙️</div>
+                    <p class="text-slate-400 text-sm">Hybrid RAG System</p>
+                    <p class="text-yellow-400 font-bold text-lg mt-1">FAISS + BM25</p>
+                </div>
+                <div class="bg-gradient-to-br from-yellow-500/5 to-yellow-600/5 border border-yellow-500/20 rounded-xl p-6 backdrop-blur text-center hover:border-yellow-400/50 transition">
+                    <div class="text-3xl mb-2">🧠</div>
+                    <p class="text-slate-400 text-sm">LLM Model</p>
+                    <p class="text-yellow-400 font-bold text-lg mt-1">Llama 3.3 70B</p>
+                </div>
+                <div class="bg-gradient-to-br from-yellow-500/5 to-yellow-600/5 border border-yellow-500/20 rounded-xl p-6 backdrop-blur text-center hover:border-yellow-400/50 transition">
+                    <div class="text-3xl mb-2">⚡</div>
+                    <p class="text-slate-400 text-sm">Technology</p>
+                    <p class="text-yellow-400 font-bold text-lg mt-1">FastAPI + RAG</p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-16 text-center border-t border-yellow-500/10 pt-8">
+                <p class="text-slate-500 mb-4">
+                    Built with <span class="text-yellow-400">❤️</span> using LangChain, Groq, and FastAPI
+                </p>
+                <div class="flex justify-center gap-6 mb-6">
+                    <a href="mailto:vivekp9442@gmail.com" class="text-yellow-400 hover:text-yellow-300 font-semibold transition flex items-center gap-2">
+                        <i class="fas fa-envelope"></i>Email
+                    </a>
+                    <a href="https://linkedin.com/in/vivek-n-patil-153093304" target="_blank" class="text-yellow-400 hover:text-yellow-300 font-semibold transition flex items-center gap-2">
+                        <i class="fas fa-linkedin"></i>LinkedIn
+                    </a>
+                    <a href="https://github.com/vivekpatil220" target="_blank" class="text-yellow-400 hover:text-yellow-300 font-semibold transition flex items-center gap-2">
+                        <i class="fas fa-github"></i>GitHub
+                    </a>
+                </div>
+                <p class="text-xs text-slate-600">© 2025 Vivek's AI Portfolio Assistant • Premium Edition</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/premium.js"></script>
+</body>
+</html>

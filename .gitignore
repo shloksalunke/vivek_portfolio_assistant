@@ -1,0 +1,18 @@
+# Ignore environment variables
+.env
+
+# Ignore virtual environment
+venv/
+ENV/
+env/
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore VS Code settings
+.vscode/
+
+# Ignore data that should not be uploaded
+*.pdf
+*.json
